@@ -106,6 +106,13 @@ def predict_labels(x, params):
     scores = compute_scores(x, params)
     return predict_from_scores(scores)
 
-# Step 11 - accuracy_score (not yet solved)
-# TODO: implement
+# Step 11 - accuracy_score
+import numpy as np
+
+def accuracy_score(y_pred, y_true):
+    # TODO: return the fraction of positions where y_pred equals y_true.
+    y_true = np.asarray(y_true, dtype=float).ravel()
+    y_pred = np.asarray(y_pred, dtype=float).ravel()
+    s = np.where(y_pred == y_true, 1, 0)
+    return np.mean(s)
 
