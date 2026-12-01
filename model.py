@@ -88,8 +88,15 @@ def apply_update(params, grads, learning_rate):
     b = params['b'] - learning_rate * grads['db']
     return {'w': w, 'b': b}
 
-# Step 9 - train_svm (not yet solved)
-# TODO: implement
+# Step 9 - train_svm
+def train_svm(x, y, learning_rate, reg_lambda, n_epochs):
+    # TODO: fit a linear SVM by repeatedly updating parameters over n_epochs passes.
+    n_samples, n_features = x.shape
+    params = initialize_parameters(n_features)
+    for _ in range (n_epochs):
+        gd = compute_gradients(x, y, params, reg_lambda)
+        params = apply_update(params, gd, learning_rate)
+    return params
 
 # Step 10 - predict_labels (not yet solved)
 # TODO: implement
